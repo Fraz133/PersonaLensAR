@@ -1,0 +1,39 @@
+# ── Core server ───────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+websockets
+pydantic==2.10.0
+pydantic-settings==2.3.0
+python-dotenv==1.0.1
+
+# ── Face recognition ──────────────────────────────────────────────────────────
+insightface==0.7.3
+onnxruntime>=1.24.1           # CPU inference
+# onnxruntime-gpu==1.18.0     # uncomment if you have CUDA GPU
+
+# ── Image processing ──────────────────────────────────────────────────────────
+opencv-python>=4.10.0
+numpy>=2.0.0
+Pillow>=11.0.0
+
+# ── Vector database ───────────────────────────────────────────────────────────
+qdrant-client==1.9.1
+
+# ── Crawler & Scrapers (Fraz's module) ────────────────────────────────────────
+linkedin-api==2.2.0
+playwright==1.52.0
+playwright-stealth==1.0.6
+beautifulsoup4==4.12.3
+lxml==5.3.0
+google-genai==1.14.0
+
+# ── HTTP client & networking ──────────────────────────────────────────────────
+httpx==0.28.1
+requests==2.32.3
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+pytest==8.2.2
+pytest-asyncio==0.23.7
+
+# ── Dev convenience ───────────────────────────────────────────────────────────
+python-multipart==0.0.9

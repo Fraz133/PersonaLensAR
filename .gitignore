@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & Config
+.env
+
+# Data & Models
+.insightface/
+models/
+data/
+extras/
+*.zip
+*.json
+*.sqlite
+*.jpg
+
+
+# VS Code
+.vscode/
