@@ -613,6 +613,39 @@ async def enrich_manual(req: ManualEnrichRequest):
         raise HTTPException(500, f"Enrichment failed: {str(e)}")
 
 
+# ── POST /scrape (Directly scrape any LinkedIn profile) ─────────────────────────
+
+class DirectScrapeRequest(BaseModel):
+    linkedin_url: str
+    name: str = "Test User"
+
+@app.post("/scrape", tags=["Scraping"])
+async def scrape_profile_direct(req: DirectScrapeRequest):
+    """
+    Directly scrape and enrich any LinkedIn profile using our scraper pipeline.
+    Does not require the person to be registered in the Qdrant database first.
+    """
+    log.info(f"Direct scraping triggered for URL: {req.linkedin_url}")
+    try:
+        request_id = f"direct-{uuid.uuid4().hex[:8]}"
+        updated_data = await enrich(
+            linkedin_url=req.linkedin_url,
+            request_id=request_id,
+            name=req.name
+        )
+        if not updated_data:
+            raise HTTPException(500, "Scraper returned no data.")
+        return {
+            "status": "success",
+            "linkedin_url": req.linkedin_url,
+            "data": updated_data
+        }
+    except Exception as e:
+        log.error(f"Direct scrape failed for {req.linkedin_url}: {str(e)}")
+        raise HTTPException(500, f"Direct scrape failed: {str(e)}")
+
+
+
 class EnrichRequest(BaseModel):
     request_id: str
     person_id: str
