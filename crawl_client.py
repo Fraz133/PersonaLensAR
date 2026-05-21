@@ -26,9 +26,11 @@ async def enrich(linkedin_url: str, request_id: str, name: str, education: str =
     log.info(f"[{request_id[:8]}] Crawl mode: REAL -> invoking internal orchestrator")
     
     try:
-        # Run the slow synchronous scraper in a background thread
+        # Run the slow synchronous scraper in a background thread with a timeout
         loop = asyncio.get_event_loop()
-        profile = await loop.run_in_executor(None, lambda: _call_fraz_orchestrator_sync(linkedin_url, request_id))
+        task = loop.run_in_executor(None, lambda: _call_fraz_orchestrator_sync(linkedin_url, request_id))
+        
+        profile = await asyncio.wait_for(task, timeout=settings.CRAWL_TIMEOUT_SECONDS)
         
         if not profile:
             log.error(f"[{request_id[:8]}] Orchestrator returned None")
@@ -36,6 +38,9 @@ async def enrich(linkedin_url: str, request_id: str, name: str, education: str =
 
         return _map_profile_to_contract(profile, name, education, skills, github_url)
 
+    except asyncio.TimeoutError:
+        log.error(f"[{request_id[:8]}] Fraz orchestrator timed out after {settings.CRAWL_TIMEOUT_SECONDS}s")
+        return await _dummy_enrich(linkedin_url, request_id, name, education, skills, github_url)
     except Exception as e:
         log.error(f"[{request_id[:8]}] Fraz orchestrator critical error: {e}")
         import traceback
