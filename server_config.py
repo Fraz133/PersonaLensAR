@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION: str = "university_faces"
     INSIGHTFACE_MODEL: str = "buffalo_sc"
     CTX_ID: int = 0
-    CONFIDENCE_THRESHOLD: float = 0.45
+    CONFIDENCE_THRESHOLD: float = 0.10
     TOP_K: int = 3
     CRAWL_DUMMY_MODE: bool = False
     CRAWL_TIMEOUT_SECONDS: int = 45
