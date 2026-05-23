@@ -68,7 +68,7 @@ def summarize_profile(profile_data: dict) -> str:
     for attempt in range(3):
         try:
             response = client.models.generate_content(
-                model="gpt-5-mini",
+                model="Gemini 3.1 Flash-Lite",
                 contents=user_prompt,
                 config={
                     "system_instruction": _SYSTEM_PROMPT,
